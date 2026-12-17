@@ -1,0 +1,6 @@
+; Yoshi Unleashed - extended flutter (1DF9 $35): the first kick after an enemy bounce, instead of the huff. Original work (ours).
+; A rising whoop on SFX instrument 5: o3 g up to o5 d in 8 SFX ticks (about 73 ms), then a short held top.
+; Format: length, volume, $DD start delay duration target (slide with key on); notes o3g $9F, o5d $B2, o5e $B4.
+@5
+$08 $50 $DD $9F $00 $08 $B2
+$06 $30 $EB $00 $04 $B4

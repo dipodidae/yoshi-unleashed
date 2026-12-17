@@ -1,0 +1,2 @@
+# Approved sprites, one name per line. Agents may not edit gfx/sprites/<name>.toml for these
+# (enforced by the Claude Code guard hook). Only the human unlocks.

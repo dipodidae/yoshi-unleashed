@@ -1,0 +1,2 @@
+; Yoshi Unleashed - ricochet 2 of 3 (1DF9 $32): the egg turns red. Original work (ours).
+@18 v40 o6 e=5 v78 o5 e=14

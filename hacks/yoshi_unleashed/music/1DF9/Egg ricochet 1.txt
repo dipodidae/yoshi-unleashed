@@ -1,0 +1,3 @@
+; Yoshi Unleashed - ricochet 1 of 3 (1DF9 $31): the egg turns yellow. Original work (ours).
+; A bright ping on SFX instrument 18 with a grace tick; the pings rise C, E, G across the three ricochets.
+@18 v40 o6 c=5 v78 o5 c=14

@@ -1,0 +1,3 @@
+; Yoshi Unleashed - A on Yoshi with no egg to bring up (1DFC $3D). Original work (ours).
+; One soft low knock on SFX instrument 7, 6 SFX ticks (about 55 ms).
+@7 v36 o3 c=6

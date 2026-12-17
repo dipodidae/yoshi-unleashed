@@ -1,0 +1,1 @@
+; GPS block list: <block id>[:<acts like>] <file in blocks/> (gps144/README.txt "The list format")

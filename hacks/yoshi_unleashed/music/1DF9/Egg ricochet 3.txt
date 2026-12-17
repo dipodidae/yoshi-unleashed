@@ -1,0 +1,2 @@
+; Yoshi Unleashed - ricochet 3 of 3 (1DF9 $33): the last bounce before it breaks. Original work (ours).
+@18 v40 o6 g=5 v78 o5 g=18

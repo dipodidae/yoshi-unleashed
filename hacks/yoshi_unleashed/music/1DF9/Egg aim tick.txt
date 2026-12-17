@@ -1,0 +1,3 @@
+; Yoshi Unleashed - aim tick (1DF9 $2F), every 8 frames while the cursor sweeps. Original work (ours).
+; One dry high click on SFX instrument 7, 5 SFX ticks (about 45 ms; 2 ticks was too short for the envelope to rise).
+@7 v40 o5 c=5

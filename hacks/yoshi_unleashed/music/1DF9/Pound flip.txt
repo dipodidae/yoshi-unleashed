@@ -1,0 +1,7 @@
+; Yoshi Unleashed - ground pound flip (1DF9 $37): Yoshi stops dead and somersaults with Mario. Original work (ours).
+; A twirling whoosh on SFX instrument 5: o4 c up to o4 a in 6 SFX ticks, then on without a new key-on down to o3 g
+; in 7 (about 0.13 s), then a soft low tail. Notes o3d $9A, o3g $9F, o4c $A4, o4a $AD.
+@5
+$06 $50 $DD $A4 $00 $06 $AD
+$08 $48 $EB $00 $07 $9F
+$05 $20 $9A

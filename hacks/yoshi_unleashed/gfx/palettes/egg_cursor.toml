@@ -1,0 +1,10 @@
+name = "egg_cursor"
+backdrop = "#5c94fc"
+# OBJ palette 4 at run time (red Yoshi's)
+colors = [
+  ["w", "#f8f8f8", "1 white"],
+  ["k", "#101010", "2 outline"],
+  ["d", "#8c1010", "3 red, dark"],
+  ["m", "#d02424", "4 red"],
+  ["l", "#ff7070", "5 red, light"]
+]

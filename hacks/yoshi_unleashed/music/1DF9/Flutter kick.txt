@@ -1,0 +1,4 @@
+; Yoshi Unleashed - flutter kick huff (1DF9 $34), on the first kick and on every 9-frame kick loop. Original work (ours).
+; A short breathy puff: SFX instrument 1 played as noise at clock $17 (about 2.7 kHz), 5 SFX ticks (about 45 ms),
+; so a loop (150 ms) is heard as separate puffs. No level song uses noise (only the Bowser scenes do).
+@1,17 v34 c=5

@@ -1,0 +1,112 @@
+# Super Mario World, US 1.0 (headerless). Hacks build on an SA-1 base made by Lunar Magic + SA-1 Pack (DESIGN.md "SMW pack").
+name = "smw"
+title = "Super Mario World (US 1.0)"
+
+[rom]
+size = 524288             # 512 KiB
+crc32 = "B19ED489"
+mapper = "lorom"
+# The vanilla ROM is only an input here: hacks are built on an SA-1 base, see [build].
+
+[budget]
+# S-CPU main loop: `INC $13` (start of one logic pass) and `STZ $10` (logic done): vendor/smw/SMWDisX/bank_00.asm:53
+# and :55. On the SA-1 base the SA-1's sprite/player work happens inside this window (SITES.md "Main loop").
+frame_start = 0x008070
+frame_end = 0x008075
+
+[build]
+pipeline = "smw"         # core/rf/smw.py: base stage (cached) + hack stage; packs/smw/README.md "Pipeline"
+mapper = "sa1rom"         # output ROM: SA-1, default Super MMC banks (core/rf/addr.py cites asar + SA-1 Pack docs)
+size = 4194304            # 4 MiB, headerless after the build strips LM's 0x200 header
+checksum_pc = "7FDC"      # $00FFDC-$00FFDF in the LoROM header at PC $7FC0 (asar libsmw.cpp:516-524)
+
+# `./rf check` ASM lint (core/rf/asmlint.py): calls that break on the SA-1 base. `call` matches the address in any
+# operand, `labels` as whole words; each hit fails the check with its lesson.
+[[asmlint.banned]]
+call = "$07FC3B"            # vendor/smw/SMWDisX/bank_07.asm:1292 CODE_07FC3B (community name SpinJumpStars)
+labels = ["CODE_07FC3B"]
+lesson = "SMW-066"
+why = "on the SA-1 base it reads the sprite position through ($CC)/($EE), set only by the SA-1 sprite loop: spawn your own stars"
+
+[[vendor]]
+name = "SMWDisX"            # byte-matching asar disassembly; labels, rammap.asm, levels as macros (lvl/)
+url = "https://github.com/IsoFrieze/SMWDisX.git"
+commit = "30643c7595a7d097d731de69476f8059c7cf98c3"
+
+[[vendor]]
+name = "snesrev-smw"        # C reimplementation: read-only reference for how routines behave
+url = "https://github.com/snesrev/smw.git"
+commit = "3697aa82d4ca2428f735bab57605112bc7f1a6e6"
+
+# Community toolchain (DESIGN.md "SMW pack"), installed by `./rf tools smw`: <url> is downloaded to
+# .tools/smw/dl/<archive>, checked against <sha256> and unzipped into .tools/smw/<dir>/ (never committed).
+# <exe> is relative to <dir>. Changing any pin rebuilds the cached SA-1 base.
+[[tool]]
+name = "lunar-magic"
+archive = "lm371.zip"
+dir = "lm371"
+exe = "x64/Lunar Magic.exe"
+version = "3.71"
+url = "https://fusoya.eludevisibility.org/lm/download/lm371.zip"
+sha256 = "a16725f0c15868d4f42a26e49e2e366d82612ef7161df9d4fb4388fcbb3029b8"
+run = "wine x64"
+
+[[tool]]
+name = "sa1-pack"
+archive = "SA1-Pack-140.zip"
+dir = "SA1-Pack-140"
+exe = "sa1.asm"
+version = "1.40"
+url = "https://github.com/VitorVilela7/SMW-SA1-Pack/releases/download/v1.40/SA1-Pack-140.zip"
+sha256 = "ffd31d1ef68a35af5b2f91d754f4b792cad05ac1e6445b8191bb7a3ddec905a2"
+run = "asar"
+
+[[tool]]
+name = "pixi"
+archive = "pixi_v1.43.zip"
+dir = "pixi_v1.43"
+exe = "pixi.exe"
+version = "1.43"
+url = "https://github.com/JackTheSpades/SpriteToolSuperDelux/releases/download/1.43/pixi_v1.43.zip"
+sha256 = "b59bb5946a9b6065d7689ee3fc5c9e5bc0552903ce8d8fc6fa37784c47043d82"
+run = "wine x64, needs a pty"
+
+[[tool]]
+name = "gps"
+archive = "gps144.zip"
+dir = "gps144"
+exe = "gps.exe"
+version = "1.4.4"
+url = "https://dl.smwcentral.net/31515/GPS%20%28V1.4.4%29.zip"
+sha256 = "1c9da73454240df905dfbcb4011d04429623b058ffe45eb1b144322d438b02ac"
+run = "wine x86"
+
+[[tool]]
+name = "uberasm"
+archive = "UberASMTool21.zip"
+dir = "UberASMTool21"
+exe = "UberASMTool.exe"
+version = "2.1"
+url = "https://github.com/Fernap/UberASMTool/releases/download/2.1/UberASMTool21.zip"
+sha256 = "0a3cec70d108094cd50b025f6a7c895c145288b1423b98c8da8d3b83171cf48c"
+run = "native: stock folders from this zip + the .NET build in [native.uberasm] (wine would need wine-mono)"
+
+[[tool]]
+name = "addmusick"
+archive = "AddmusicK.1.0.11.zip"
+dir = "AddmusicK.1.0.11"
+exe = "AddmusicK_1.0.11/AddmusicK.exe"
+version = "1.0.11"
+url = "https://github.com/KungFuFurby/AddMusicKFF/releases/download/1.0.11/AddmusicK.1.0.11.zip"
+sha256 = "e138498ebcc67ba15427b2f3a4f50274e2034cab74f80a724dadcece0af86a06"
+run = "wine x86, needs a pty; writes into its own folder (copy per build)"
+
+# Built locally by `./rf tools smw` (core/rf/toolkit.py); recipes in notes/toolchain.md.
+[native.libasar]          # asar 1.91 as a shared library, for UberASMTool's [DllImport("asar")]
+dir = "lib"
+source = ".tools/src/asar"  # cloned at v1.91 by `make setup`
+[native.uberasm]          # UberASMTool 2.1 retargeted to net10.0/x64, run with `dotnet`'s apphost on Linux
+dir = "uberasm-native"
+url = "https://github.com/Fernap/UberASMTool.git"
+tag = "2.1"
+commit = "e238194c83cb7c6cfbab28e0c3ededb464a2def7"

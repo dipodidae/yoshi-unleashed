@@ -1,0 +1,4 @@
+; Yoshi Unleashed - an egg breaks (1DFC $39). Original work (ours).
+; Three falling cracks on SFX instrument 7, 16 SFX ticks (about 0.15 s). A note sounds for its length minus
+; 2 ticks (AddmusicK asm/main.asm .noPitchSlide keys off at 2), so each crack is 5 ticks or more.
+@7 v60 o4 g=5 v46 o4 c=5 v30 o3 f=6

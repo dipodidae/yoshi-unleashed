@@ -1,0 +1,5 @@
+doc: a pit w tiles wide between two ground runs (left run starts at x; surface row y)
+params: {x: null, y: 24, w: 3, left: 4, right: 4}
+place:
+  - {obj: LongLedge, x: "=x", y: "=y", w: "=left", if: "=left > 0"}
+  - {obj: LongLedge, x: "=x + left + w", y: "=y", w: "=right", if: "=right > 0"}

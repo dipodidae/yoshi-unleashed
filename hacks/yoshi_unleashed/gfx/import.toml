@@ -1,0 +1,51 @@
+# Sprites drawn as PNGs (core/rf/art/pngimport.py): `./rf art import yoshi_unleashed` writes gfx/sprites/<name>.toml.
+# Yoshi's pitcher frames (design/eggs.md "Hold and throw", gfx/src/yoshi_pitch.md): one 32x16 PNG per frame, the head
+# block at x 0-15 and the body block at x 16-31, stored facing left as vanilla stores Yoshi (the OAM flips him to face
+# right). Painted in PhotoCraft on copies of his vanilla frames, RGBA in the palette's exact colours.
+
+[sprites.yoshi_pitch_reach]
+palette = "yoshi_pitch"
+png = "gfx/src/yoshi_pitch_reach.png"
+frame = [16, 16]
+frames = ["head", "body"]
+
+[sprites.yoshi_pitch_set]
+palette = "yoshi_pitch"
+png = "gfx/src/yoshi_pitch_set.png"
+frame = [16, 16]
+frames = ["head", "body"]
+
+[sprites.yoshi_pitch_swing]
+palette = "yoshi_pitch"
+png = "gfx/src/yoshi_pitch_swing.png"
+frame = [16, 16]
+frames = ["head", "body"]
+
+[sprites.yoshi_pitch_release]
+palette = "yoshi_pitch"
+png = "gfx/src/yoshi_pitch_release.png"
+frame = [16, 16]
+frames = ["head", "body"]
+
+[sprites.yoshi_pitch_follow]
+palette = "yoshi_pitch"
+png = "gfx/src/yoshi_pitch_follow.png"
+frame = [16, 16]
+frames = ["head", "body"]
+
+# The ground pound's frames (design/pound.md "The drop pose and the squash", gfx/src/yoshi_pound.md): one 16x16 block
+# each, stored facing left, painted in PhotoCraft on his vanilla blocks by gfx/pound_frames.py (RGBA, exact colours).
+[sprites.yoshi_pound_look]
+palette = "yoshi_pitch"
+png = "gfx/src/yoshi_pound_look.png"
+frames = ["head"]
+
+[sprites.yoshi_pound_shut]
+palette = "yoshi_pitch"
+png = "gfx/src/yoshi_pound_shut.png"
+frames = ["head"]
+
+[sprites.yoshi_pound_flat]
+palette = "yoshi_pitch"
+png = "gfx/src/yoshi_pound_flat.png"
+frames = ["body"]

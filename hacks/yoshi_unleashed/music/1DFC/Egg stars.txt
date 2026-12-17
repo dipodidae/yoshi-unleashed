@@ -1,0 +1,3 @@
+; Yoshi Unleashed - a red egg pays 2 bonus stars (1DFC $3A). Original work (ours).
+; A twinkle up on SFX instrument 18: o5 g, o6 c, o6 g, about 0.27 s.
+@18 v50 o5 g=5 v58 o6 c=5 v66 g=20

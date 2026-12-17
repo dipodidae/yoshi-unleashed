@@ -1,0 +1,22 @@
+; UberASM Tool 2.1 list file (readme.html "The List File"). ./rf build passes the ROM on the command line.
+verbose: on
+
+; <level number> <file in level/>
+level:
+*               egg_gfx.asm, pound_gfx.asm
+
+; <overworld number> <file in overworld/>
+overworld:
+
+; <game mode> <file in gamemode/>
+gamemode:
+08              eggs_reset.asm
+0E              map_yoshi.asm
+14              pound.asm, flutter.asm, eggs.asm
+
+; Stock files from the tool (.tools/smw/UberASMTool21/other/). freeram: 2 bytes; $7E0000-$7FFFFF is valid
+; on SA-1 too (readme.html "freeram:").
+global:         other/global_code.asm
+statusbar:      other/status_code.asm
+macrolib:       other/macro_library.asm
+freeram:        $7FAC80

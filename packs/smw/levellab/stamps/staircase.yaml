@@ -1,0 +1,4 @@
+doc: n steps of solid blocks standing on row y (ground surface), rising to the right (dir=1) or falling (dir=-1)
+params: {x: null, y: 24, n: 4, dir: 1, block: CementBlocks}
+place:
+  - {obj: "=block", x: "=x + i", y: "=y - (i + 1 if dir > 0 else n - i)", w: 1, h: "=i + 1 if dir > 0 else n - i", each: {i: "=n"}}

@@ -1,0 +1,6 @@
+; Yoshi Unleashed - an egg is laid (1DF9 $36): a round pop as it comes out of Yoshi's back. Original work (ours).
+; A quick high blip on SFX instrument 6 falling an octave, o5g down to o4g over 5 SFX ticks (about 45 ms), then a
+; softer low blip. Notes o5g $B7, o4g $AB, o4d $A6.
+@6
+$07 $50 $DD $B7 $00 $05 $AB
+$05 $28 $A6

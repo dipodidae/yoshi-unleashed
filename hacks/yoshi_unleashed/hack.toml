@@ -1,0 +1,20 @@
+name = "yoshi_unleashed"
+title = "Yoshi Unleashed"
+pack = "smw"
+created = "2026-12-16"
+milestone = "M0"
+
+[build]
+main = "src/main.asm"     # our asar code (step "asar"), assembled with -werror onto the SA-1 base
+
+[smw]
+# Hack stage, in this order, on a copy of the cached SA-1 base (packs/smw/README.md "Pipeline").
+# Remove a step to skip its tool. `asar` must come first. Each tool's folder here is overlaid onto a scratch
+# copy of the tool in build/tools/<tool>/; logs land in build/logs/<step>.log.
+steps = ["asar", "exgfx", "levels", "pixi", "gps", "uberasm", "addmusick"]
+pixi_flags = []           # extra PIXI options, e.g. ["-pl"] for per-level sprites (PIXI README "Command Prompt")
+gps_flags = []            # extra GPS options, e.g. ["-O1"] (gps144/README.txt "How to use")
+
+[check]
+suites = ["smoke", "yoshi", "flutter", "eggs", "pound"]   # tests/<suite>/*.lua run by ./rf check
+leakcheck = false         # SMW leak check (VRAM/CGRAM/ARAM vs vanilla) is not built yet: packs/smw/TODO.md

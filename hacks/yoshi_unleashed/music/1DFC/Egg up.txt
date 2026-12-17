@@ -1,0 +1,6 @@
+; Yoshi Unleashed - the egg comes up to Yoshi's mouth (1DFC $38); also an egg taken back into the line. Original work (ours).
+; A short rising chirp on SFX instrument 6: o4 c up to o5 c in 7 SFX ticks (about 64 ms), then a blip.
+; Notes o4c $A4, o5c $B0, o5g $B7.
+@6
+$07 $48 $DD $A4 $00 $07 $B0
+$06 $30 $B7

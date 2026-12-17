@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# romforge pre-commit (enabled by make setup): the same rules as the Claude guard, for humans too.
+# Skip the (slow) rf check for one commit with RF_SKIP_CHECK=1.
+set -euo pipefail
+if git diff --cached --name-only | grep -Ev '^roms/README\.md$' | grep -Ei '\.(sfc|smc|srm|ips|ups|mss|mst)$|^roms/'; then
+  echo "pre-commit: ROM-derived file staged (above); refusing to commit." >&2
+  exit 1
+fi
+[[ -n "${RF_SKIP_CHECK:-}" ]] && exit 0
+for h in $(git diff --cached --name-only | awk -F/ '$1=="hacks" && NF>2 {print $2}' | sort -u); do
+  [[ -f "hacks/$h/hack.toml" ]] || continue
+  echo "pre-commit: ./rf check $h"
+  if ! ./rf check "$h" > "/tmp/rf-precommit-$h.log" 2>&1; then
+    tail -15 "/tmp/rf-precommit-$h.log" >&2
+    echo "pre-commit: ./rf check $h failed; commit aborted (log /tmp/rf-precommit-$h.log)." >&2
+    exit 1
+  fi
+done

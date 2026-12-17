@@ -1,0 +1,4 @@
+doc: a vertical pipe 2 tiles wide standing on row y (ground surface), h tiles tall; type = the LDF pipe type nibble
+params: {x: null, y: 24, h: 3, type: 0}
+place:
+  - {obj: VerticalPipe, x: "=x", y: "=y - h", h: "=h", type: "=type"}

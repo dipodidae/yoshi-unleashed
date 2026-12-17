@@ -1,0 +1,23 @@
+# Your ROM and everything built from it: NEVER commit
+roms/
+**/build/
+**/dist/
+*.sfc
+*.smc
+*.srm
+*.ips
+*.ups
+*.bps
+*.mss
+*.mst
+
+# Local tooling (rebuilt by `make setup`)
+.venv
+.tools
+vendor
+__pycache__/
+*.pyc
+.pytest_cache/
+
+.env
+.env.*

@@ -1,0 +1,5 @@
+; Yoshi Unleashed - an aim is cancelled, the egg goes back into the line (1DFC $3B). Original work (ours).
+; The egg-up chirp turned over: o5 c down to o4 c on SFX instrument 6 in 7 SFX ticks (about 64 ms).
+@6
+$07 $40 $DD $B0 $00 $07 $A4
+$06 $20 $9F

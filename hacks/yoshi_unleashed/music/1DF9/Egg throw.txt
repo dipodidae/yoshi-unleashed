@@ -1,0 +1,6 @@
+; Yoshi Unleashed - egg throw (1DF9 $30). Original work (ours).
+; A quick falling whoosh on SFX instrument 5: o5 c down to o3 g in 10 SFX ticks (about 91 ms), then a soft tail.
+; Format: length, volume, $DD start delay duration target (slide with key on); notes o3g $9F, o5c $B0.
+@5
+$0A $58 $DD $B0 $00 $0A $9F
+$06 $20 $EB $00 $04 $9A

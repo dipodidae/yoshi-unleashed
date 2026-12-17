@@ -1,0 +1,121 @@
+# Level Lab level 1C1 from gapcoils.yaml. Schema: packs/smw/LEVELLAB.md
+# mode 00 (horizontal), tileset 0, 6 screens, 2 layer 1 objects, 4 sprites. x/y are 16x16 tiles; names: levellab/names_gen.py
+format: levellab/0
+level: 0x1C1
+header:
+  bg_palette: 0
+  last_screen: 5
+  back_area_color: 2
+  mode: 0
+  layer3_priority: false
+  music: 0
+  sprite_gfx: 0
+  timer: 2
+  sprite_palette: 0
+  fg_palette: 0
+  item_memory: 0
+  vertical_scroll: 0
+  fg_bg_gfx: 7
+info:
+  secondary:
+    layer2_scroll: 0
+    entrance_y: 11
+    layer3: 0
+    entrance_action: 0
+    entrance_x: 0
+    midway_screen: 0
+    entrance_fg: 2
+    entrance_bg: 2
+    no_yoshi_intro: false
+    unknown_vertical: false
+    vertical_position: false
+    entrance_screen: 0
+    slippery: false
+    water: false
+    position_method2: false
+    entrance_x_hi: 0
+    smart_spawn: false
+    spawn_range: 0
+    bg_relative: false
+    entrance_offset_hi: false
+    entrance_y_hi: 0
+    entrance_relative: false
+    face_left: false
+    bg_height: 26
+    uses_layer2_or_3: false
+    show_bottom_row: false
+    horizontal_mode: 0
+    separate_l2_scroll: false
+    layer2_scroll_hi: false
+    auto_screens: true
+    layer2_vscroll: 0
+  midway:
+    slippery: false
+    water: false
+    separate: false
+    screen_hi: false
+    x_hi: false
+    action: 0
+    y: 0
+    x: 0
+    relative: false
+    face_left: false
+    redirect: false
+    fg: 0
+    bg: 0
+    offset_hi: false
+    y_hi: 0
+  unused: 00 00 00
+  padding: 00*46
+layer1:
+  section_header: 00*8
+  objects:
+  - {obj: LongLedge, x: 0, y: 24, w: 30}
+  - {obj: LongLedge, x: 50, y: 24, w: 46}
+layer2:
+  section_header: 00*8
+  primary_header: 00*5
+  objects: []
+sprites:
+  section_header: 00*8
+  header:
+    buoyancy: false
+    no_layer2_interaction: false
+    new_system: false
+    memory: 0
+  list:
+  - {spr: Coin, x: 34, y: 20}
+  - {spr: Coin, x: 39, y: 20}
+  - {spr: Coin, x: 44, y: 20}
+  - {spr: GoalTape.normal, x: 88, y: 22}
+entrances:
+  section_header: 00*8
+  list: []
+exgfx:
+  AN2: 0x007F
+  LT3: 0x007F
+  BG3: 0x007F
+  BG2: 0x007F
+  FG3: 0x007F
+  BG1: 0x007F
+  FG2: 0x007F
+  FG1: 0x007F
+  SP4: 0xFFFF
+  SP3: 0x007F
+  SP2: 0x007F
+  SP1: 0x007F
+  LG4: 0x002B
+  LG3: 0x002A
+  LG2: 0x0029
+  LG1: 0x0028
+exanimation:
+  section_header: 00*8
+  data: ''
+palette:
+  section_header: 00*8
+  colors:
+  - '0000'
+mwl:
+  lm_version: 0x0371
+  flags: 00*4
+  comment: 'Level Lab                                       '

@@ -1,0 +1,4 @@
+doc: a w x h block of one Map16 tile at (x, y), any page (custom GPS blocks too; e.g. a Screw Loose gate floor)
+params: {x: null, y: null, tile: null, w: 4, h: 1}
+place:
+  - {tile: "=tile", x: "=x", y: "=y", w: "=w", h: "=h"}

@@ -1,0 +1,7 @@
+; Yoshi Unleashed - pound thud (1DF9 $38): vanilla's kapow (1DFC $09, AddmusicK 1.0.11's `1DFC/09 Bullet bill.txt`,
+; the sound of the cape's ground pound) byte for byte, on the 1DF9 port, so it plays beside a block's own 1DFC sound
+; (a coin, an item, a crunch) on the ground pound's impact (design/pound.md "Impact", design/sfx.md). Derived from
+; vanilla; the repo is private (AGENTS.md "Legal").
+$DA $0A
+$06 $54 $98 $C7
+$1B $54 $DD $9F $00 $18 $98

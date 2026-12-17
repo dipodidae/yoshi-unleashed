@@ -1,0 +1,40 @@
+# Sprite GFX sheets for `./rf art exgfx` (core/rf/art/exgfx.py). The build copies build/gfx/ into each tool's
+# scratch folder as gfx/. Where the tiles go: design/eggs.md "Egg art"; uberasm/level/egg_gfx.asm uploads them at
+# every room load (forced blank). The palettes only give the preview colours: in game the tiles are drawn with SMW's
+# own sprite palettes from the player's ROM. The eggs and their shell pieces are vanilla's (human at the gate,
+# 2026-12-16), so nothing here goes over them.
+
+# The aim cursor's 8x8 quarter at OBJ $069, blank in GFX00 (SP1 in every level set); drawn 4 times with flips.
+[[sheet]]
+name = "eggcursor"
+file = "egg_cursor"
+palette = "egg_cursor"
+tile_base = 0x069
+rows = 1
+sprites = ["egg_cursor"]
+quadrant = ["egg_cursor"]
+
+# Yoshi's pitcher frames (design/eggs.md "Hold and throw", gfx/src/yoshi_pitch.md): never uploaded to VRAM. The room's
+# init copies the sheet into WRAM !eg_pitch_buf (uberasm/level/egg_gfx.asm), and Yoshi's own dynamic head and body DMA
+# shows a frame from there (uberasm/gamemode/eggs.asm PitchPose). tile_base 0: the defines are sheet tiles, which
+# `pitch_src` turns into WRAM addresses; 16 tiles a row, so a block's bottom row is +$200 from its top, as in vanilla's
+# sheet at $7E8500. Frames in this order, head then body: reach $00/$02, set $04/$06, swing $08/$0A, release $0C/$0E,
+# follow $20/$22 (4 rows, 2 KiB).
+[[sheet]]
+name = "yoshipitch"
+file = "yoshi_pitch"
+palette = "yoshi_pitch"
+tile_base = 0x000
+rows = 4
+sprites = ["yoshi_pitch_reach", "yoshi_pitch_set", "yoshi_pitch_swing", "yoshi_pitch_release", "yoshi_pitch_follow"]
+
+# Yoshi's ground pound frames (design/pound.md, gfx/src/yoshi_pound.md): never uploaded to VRAM either. Each room's init
+# copies the sheet's used tiles into WRAM (uberasm/level/pound_gfx.asm: the top rows to !pd_art_top, the bottom rows to
+# !pd_art_bot) and uberasm/gamemode/pound.asm end: points his head and body at them: look $00, shut $02, flat $04.
+[[sheet]]
+name = "yoshipound"
+file = "yoshi_pound"
+palette = "yoshi_pitch"
+tile_base = 0x000
+rows = 2
+sprites = ["yoshi_pound_look", "yoshi_pound_shut", "yoshi_pound_flat"]

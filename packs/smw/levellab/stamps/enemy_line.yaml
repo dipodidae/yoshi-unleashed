@@ -1,0 +1,4 @@
+doc: n sprites in a row on row y, gap tiles apart (default Goombas standing on a surface at y + 1)
+params: {x: null, y: 23, n: 3, gap: 2, spr: Goomba.normal}
+place:
+  - {spr: "=spr", x: "=x + i * gap", y: "=y", each: {i: "=n"}}

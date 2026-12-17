@@ -1,0 +1,15 @@
+name = "yoshi_pitch"
+backdrop = "#5c94fc"
+# Green Yoshi's OBJ palette 5 (CGRAM $D1-$D7) in index order, the colours his vanilla frames use (3bpp: 1-7). Read
+# from the human's ROM by gfx/ref_yoshi.py and matched against CGRAM in a level (2026-12-17): colour 1 is the white
+# LoadPalette writes into every sprite palette (vendor/smw/SMWDisX/bank_00.asm:5601-5604), 2-7 are StandardColors row
+# $D ($00B250 + 9 * 12, bank_00.asm:5614-5622). In game the ROM's own palette applies: only the index matters.
+colors = [
+  ["w", "#ffffff", "1 white: eye, belly, chin, throat"],
+  ["k", "#000000", "2 outline"],
+  ["d", "#007b00", "3 green, dark: shade, the hand's underside"],
+  ["g", "#00bd00", "4 green"],
+  ["l", "#00ff00", "5 green, light: snout, the hand's top"],
+  ["r", "#bd2900", "6 red-brown: saddle, shoes, the open mouth"],
+  ["o", "#ff8b00", "7 orange: back spikes, boots, the tongue's tip"]
+]

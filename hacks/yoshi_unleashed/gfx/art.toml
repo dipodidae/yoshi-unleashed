@@ -1,0 +1,4 @@
+# Art rules checked by ./rf art lint. Defaults for every sprite, then per sprite.
+bpp = 4
+# [sprites.hero]
+# tiles = 16        # VRAM tile budget after flip dedupe

@@ -1,0 +1,4 @@
+doc: a floating row of solid blocks, w tiles wide on row y (default 1 high)
+params: {x: null, y: 20, w: 4, h: 1, block: CementBlocks}
+place:
+  - {obj: "=block", x: "=x", y: "=y", w: "=w", h: "=h"}

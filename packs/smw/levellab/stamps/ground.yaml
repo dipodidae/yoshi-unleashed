@@ -1,0 +1,4 @@
+doc: flat ground run w tiles wide, top surface on row y (LongLedge fills down to the level bottom)
+params: {x: null, y: 24, w: 16}
+place:
+  - {obj: LongLedge, x: "=x", y: "=y", w: "=w"}
